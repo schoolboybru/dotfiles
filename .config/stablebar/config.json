@@ -1,0 +1,154 @@
+{
+  "$schema": "https://raw.githubusercontent.com/stablebox/StableBar/main/stablebar.schema.json",
+  "bar": {
+    "height": 37,
+    "position": "top",
+    "background": "#494d6466",
+    "keepWindowsClear": true,
+    "offset": 0
+  },
+  "widgets": [
+    { "id": "battery", "type": "battery", "position": "right" },
+    { "id": "sound", "type": "audio", "position": "right", "details": true },
+    { "id": "clock", "type": "clock", "position": "right", "format": "EEE dd MMM H:mm" },
+    {
+      "id": "apple",
+      "position": "left",
+      "type": "appleMenu"
+    },
+    {
+      "id": "workspaces",
+      "position": "left",
+      "type": "workspaces"
+    },
+    {
+      "expandOnHover": true,
+      "id": "app-menu",
+      "position": "left",
+      "type": "appMenu"
+    },
+    {
+      "details": true,
+      "id": "system-monitor",
+      "layout": {
+        "children": [
+          {
+            "children": [
+              {
+                "source": "icon",
+                "style": {
+                  "iconSize": 8.5
+                },
+                "type": "symbol"
+              }
+            ],
+            "lineWidth": 2,
+            "role": "meter",
+            "source": "cpu",
+            "style": {
+              "iconSize": 18
+            },
+            "type": "ring"
+          },
+          {
+            "field": "text",
+            "type": "field"
+          },
+          {
+            "children": [
+              {
+                "name": "memorychip",
+                "style": {
+                  "iconSize": 8.5
+                },
+                "type": "symbol"
+              }
+            ],
+            "lineWidth": 2,
+            "role": "meter",
+            "source": "memory",
+            "style": {
+              "iconSize": 18
+            },
+            "type": "ring"
+          },
+          {
+            "children": [
+              {
+                "field": "memory",
+                "type": "field"
+              },
+              {
+                "text": "%",
+                "type": "text"
+              }
+            ],
+            "style": {
+              "spacing": 0
+            },
+            "type": "row"
+          }
+        ],
+        "type": "row"
+      },
+      "position": "right",
+      "type": "system"
+    },
+    {
+      "id": "menu-bar-items",
+      "position": "right",
+      "type": "menuBarItems"
+    },
+    {
+      "id": "quick-toggles",
+      "position": "right",
+      "type": "quickToggles"
+    }
+  ],
+  "theme": {
+    "id": "catppuccin",
+    "version": "1.1.0"
+  },
+  "packages": [
+    {
+      "enabled": true,
+      "id": "now-playing",
+      "settings": {
+        "barLook": "Compact",
+        "barWidth": 160
+      },
+      "version": "2.0.0"
+    },
+    {
+      "enabled": true,
+      "id": "weather",
+      "settings": {
+        "location": "",
+        "units": "metric"
+      },
+      "version": "1.0.3"
+    }
+  ],
+  "widgetOrder": [
+    "apple",
+    "workspaces",
+    "app-menu",
+    "now-playing",
+    "weather",
+    "system-monitor",
+    "battery",
+    "sound",
+    "clock",
+    "menu-bar-items",
+    "quick-toggles"
+  ],
+  "widgetOverrides": {
+    "now-playing": {
+      "position": "center"
+    },
+    "weather": {
+      "position": "right"
+    }
+  },
+  "workspaceSource": "spaces"
+}

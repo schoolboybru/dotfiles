@@ -1,0 +1,43 @@
+version = 1
+
+# Ported from yabai (bsp, mouse_follows_focus on).
+[settings]
+layout = "dwindle"
+mouse_follows_focus = "window"
+
+# 12pt padding/gap. The display frame starts at y=32 (below the notch), and the
+# 37pt StableBar ends at y=37, so top = 17 leaves a 12pt gap under the bar.
+[settings.gaps]
+inner = 12
+outer = 12
+top = 17
+
+# Built-in defaults already match the old skhd setup:
+#   alt+hjkl focus (crosses displays), alt+shift+hjkl move/swap,
+#   alt+1..0 switch workspace, alt+shift+1..0 move window to workspace.
+# These bring over the remaining skhd chords.
+[shortcuts.bindings]
+"alt+shift+t" = "float"        # was: toggle float
+"alt+shift+m" = "fullscreen"   # was: zoom-fullscreen
+"alt+shift+e" = "balance"      # was: space --balance
+"alt+shift+r" = "layout"       # was: space --rotate (flips root split axis)
+"alt+shift+p" = "move prev"    # was: window --space prev
+"alt+shift+n" = "move next"    # was: window --space next
+
+# was: display --focus west/east (nearest tile in that direction, crossing displays at the edge)
+"alt+s" = "focus left"
+"alt+g" = "focus right"
+
+# was: window --display west/east (moves the tile across to the adjacent display at the edge)
+"alt+shift+s" = "move-direction left"
+"alt+shift+g" = "move-direction right"
+
+# switch workspaces (replaces Option+arrow word jump in text fields)
+"alt+left" = "switch prev"
+"alt+right" = "switch next"
+
+# was: window --warp
+"ctrl+alt+h" = "move-direction left"
+"ctrl+alt+j" = "move-direction down"
+"ctrl+alt+k" = "move-direction up"
+"ctrl+alt+l" = "move-direction right"

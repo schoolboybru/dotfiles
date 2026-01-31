@@ -59,6 +59,22 @@ for config_file in "$DOTFILES_DIR/.config"/*; do
     fi
 done
 
+# Spaceman reads its config from Application Support, not ~/.config
+echo "Linking Spaceman config..."
+SPACEMAN_DIR="$HOME/Library/Application Support/Spaceman"
+mkdir -p "$SPACEMAN_DIR"
+ln -sfn "$DOTFILES_DIR/.config/spaceman/config.toml" "$SPACEMAN_DIR/config.toml"
+echo "  ✓ Linked Spaceman/config.toml"
+
+# Leave three-finger horizontal swipes to Spaceman (macOS keeps four-finger)
+echo "Configuring trackpad gestures..."
+defaults write com.apple.AppleMultitouchTrackpad TrackpadThreeFingerHorizSwipeGesture -int 0
+defaults write com.apple.driver.AppleBluetoothMultitouch.trackpad TrackpadThreeFingerHorizSwipeGesture -int 0
+defaults -currentHost write NSGlobalDomain com.apple.trackpad.threeFingerHorizSwipeGesture -int 0
+killall Dock
+echo "  ✓ Disabled macOS three-finger swipe between Spaces"
+
 echo ""
 echo "✓ Setup complete!"
+echo "Open Spaceman and StableBar, grant Accessibility, and turn on Open at login in StableBar."
 echo "You may need to restart your shell or source your config files."
