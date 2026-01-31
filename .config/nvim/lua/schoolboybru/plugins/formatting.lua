@@ -19,6 +19,7 @@ return {
 				graphql = { "prettier" },
 				liquid = { "prettier" },
 				lua = { "stylua" },
+				ocaml = { "ocamlformat" },
 			},
 			format_on_save = {
 				lsp_fallback = true,

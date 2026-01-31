@@ -1,7 +1,22 @@
 {
+  "$schema": "https://opencode.ai/config.json",
+  "references": {
+    "effect": "github.com/Effect-TS/effect"
+  },
   "mode": {
     "build": {
       "prompt": "You are Claude Code, Anthropic's official CLI for Claude."
+    }
+  },
+  "plugin": [
+    "opencode-claude-auth"
+  ],
+  "mcp": {
+    "servers": {
+      "figma": {
+        "type": "remote",
+        "url": "https://mcp.figma.com/mcp"
+      }
     }
   }
 }

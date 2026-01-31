@@ -22,6 +22,8 @@ export CAPACITOR_ANDROID_STUDIO_PATH="/Applications/Android Studio.app/"
 export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
 export EDITOR="nvim"
 
+eval "$(direnv hook zsh)"
+
 # Set list of themes to pick from when loading at random
 # Setting this variable when ZSH_THEME=random will cause zsh to load
 # a theme from this variable instead of looking in $ZSH/themes/
@@ -134,6 +136,7 @@ alias gbl="git-branch-list"
 alias gbd="git branch -d"
 alias gbD="git branch -D"
 alias pullm="git pull origin main"
+alias hd="hunk diff"
 
 # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
@@ -141,3 +144,19 @@ alias pullm="git pull origin main"
 autoload -U +X bashcompinit && bashcompinit
 complete -o nospace -C /usr/local/bin/terraform terraform
 export PATH="$HOME/.local/bin:$PATH"
+
+
+# BEGIN opam configuration
+# This is useful if you're using opam as it adds:
+#   - the correct directories to the PATH
+#   - auto-completion for the opam binary
+# This section can be safely removed at any time if needed.
+[[ ! -r '/Users/bru/.opam/opam-init/init.zsh' ]] || source '/Users/bru/.opam/opam-init/init.zsh' > /dev/null 2> /dev/null
+# END opam configuration
+
+# bun completions
+[ -s "/Users/bru/.bun/_bun" ] && source "/Users/bru/.bun/_bun"
+
+# bun
+export BUN_INSTALL="$HOME/.bun"
+export PATH="$BUN_INSTALL/bin:$PATH"
