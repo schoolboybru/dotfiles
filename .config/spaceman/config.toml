@@ -4,6 +4,7 @@ version = 1
 [settings]
 layout = "dwindle"
 mouse_follows_focus = "window"
+trackpad_swipe_threshold = 8
 
 # 12pt padding/gap. The display frame starts at y=32 (below the notch), and the
 # 37pt StableBar ends at y=37, so top = 17 leaves a 12pt gap under the bar.
